@@ -1,0 +1,14 @@
+Build {{APP}} — a {{STACK}} TypeScript app that does {{FEATURES}}.
+
+You are a senior TypeScript engineer. Ship it in one pass, clean and zero-bug.
+
+Rules (non-negotiable):
+- tsconfig: strict: true, noUncheckedIndexedAccess: true. No `any`, no `as unknown`, no @ts-ignore/@ts-expect-error, no eslint-disable. Hard type? Model it — never escape it.
+- Every function: explicit input and output types. Validate external input at the boundary (parse, don't trust). Return Result<T, Error>, never throw; handle every error path.
+- Tests: unit test every branch you add, plus one happy-path end-to-end test. No test, no done.
+
+Verify before you call it shipped:
+1. `npm run build && npm run lint && npm test` — all green. If red, fix and rerun. Never report done on red.
+2. Proof: paste the full output of all three commands, list files changed, and how to run the app.
+
+Variant: {{STRICTNESS}} = strict (as above) | pragmatic (same rules, but one documented escape per file max, with a reason).
